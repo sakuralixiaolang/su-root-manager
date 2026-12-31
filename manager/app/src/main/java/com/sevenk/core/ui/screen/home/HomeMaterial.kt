@@ -87,7 +87,7 @@ fun HomePagerMaterial(
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
     // 「旧版 7kimisu」提示卡要用它拉起系统卸载界面(v2.2)
     val context = androidx.compose.ui.platform.LocalContext.current
-    // ⚠️ v0.13.157:这里原来有个 `stealthOn`(隐身时藏「关于 7kimisu」/「支持开发·了解 KernelSU」
+    // ⚠️ v0.13.157:这里原来有个 `stealthOn`(隐身时藏「关于 su root管理器」/「支持开发·了解 KernelSU」
     //    两张卡),**已删除**。用户判据:这两张卡是"一个**没有 root 的用户**点进来"就会看到的
     //    东西,隐身必须照常显示 —— 隐身只改"显示什么内容"(比如安装页里需要 root 的两个方法),
     //    不该把没 root 的人也看得到的卡片藏掉。
@@ -409,15 +409,15 @@ private fun About7kCard(
             SegmentedListItem(
                 onClick = {
                     dialog.showConfirm(
-                        title = "关于 7kimisu",
+                        title = "关于 su root管理器",
                         content = ABOUT_7K_TEXT,
                         markdown = true,
                         confirm = "知道了",
                     )
                 },
-                headlineContent = { Text("关于 7kimisu") },
+                headlineContent = { Text("关于 su root管理器") },
                 supportingContent = { Text("第三方 KernelSU 分支 · 点这里看说明") },
-                leadingContent = { Icon(Icons.Rounded.Info, "关于 7kimisu") },
+                leadingContent = { Icon(Icons.Rounded.Info, "关于 su root管理器") },
                 trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
             )
         }

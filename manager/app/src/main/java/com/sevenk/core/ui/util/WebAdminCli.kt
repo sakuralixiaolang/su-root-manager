@@ -179,7 +179,7 @@ object WebAdminCli {
     fun copyUrl(context: android.content.Context, url: String): Boolean = runCatching {
         val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
                 as android.content.ClipboardManager
-        cm.setPrimaryClip(android.content.ClipData.newPlainText("7kimisu 网页管理器", url))
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("su root管理器 网页管理器", url))
         true
     }.getOrDefault(false)
 }
