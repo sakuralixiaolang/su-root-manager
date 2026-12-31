@@ -5,10 +5,6 @@ interface SettingsRepository {
     var checkUpdate: Boolean
     var checkModuleUpdate: Boolean
     var themeMode: Int
-    var miuixMonet: Boolean
-    var keyColor: Int
-    var colorStyle: String
-    var colorSpec: String
     var enablePredictiveBack: Boolean
     var enableSwipeDismiss: Boolean
     var pagerInterceptionMode: Int

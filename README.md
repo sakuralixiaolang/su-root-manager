@@ -33,7 +33,7 @@
 ```bash
 # 1) 管理器 APK(需要 Android SDK + JDK)
 cd manager
-./gradlew :app:assembleRelease -PPREBUILT_NATIVE=1 -PKSU_NAME=7kimisu \
+./gradlew :app:assembleRelease -PPREBUILT_NATIVE=1 -PKSU_NAME="su root管理器" \
   -PKSU_VERSION_CODE=32649 -PKSU_VERSION_NAME=7kimisu-vX.Y.Z \
   -PKEYSTORE_FILE=<签名库> -PKEYSTORE_PASSWORD=*** -PKEY_ALIAS=*** -PKEY_PASSWORD=***
 

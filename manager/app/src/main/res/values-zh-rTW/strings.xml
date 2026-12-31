@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- v2.17~v2.19 曾帶"管理器"後綴；使用者 2026-09-22 要求改回，v2.20 起就是 `7kimisu`。 -->
-    <string name="app_name">7kimisu</string>
+    <!-- 应用显示名：su root管理器；包名仍为 com.sevenk.core，签名不变。 -->
+    <string name="app_name">su root管理器</string>
     <string name="home">首頁</string>
     <string name="home_not_installed">尚未安裝</string>
     <string name="home_click_to_install">點選開始安裝</string>

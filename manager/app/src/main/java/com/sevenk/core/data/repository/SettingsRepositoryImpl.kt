@@ -5,8 +5,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.util.Log
 import androidx.core.content.edit
-import com.materialkolor.PaletteStyle
-import com.materialkolor.dynamiccolor.ColorSpec
 import com.topjohnwu.superuser.ShellUtils
 import com.sevenk.core.Natives
 import com.sevenk.core.ksuApp
@@ -33,6 +31,12 @@ class SettingsRepositoryImpl : SettingsRepository {
     private companion object {
         private const val INTENT_TOKEN_KEY = "intent_token"
         private val secureRandom = SecureRandom()
+
+        fun normalizeThemeMode(value: Int): Int = when (value) {
+            1, 4 -> 1
+            2, 5, 6 -> 2
+            else -> 0
+        }
     }
 
     private val prefs by lazy {
@@ -53,30 +57,11 @@ class SettingsRepositoryImpl : SettingsRepository {
 
     override var themeMode: Int
         // 主题锁定:固定成「跟随系统」,谁也改不了(见 util/ThemeLock.kt)
-        get() = if (ThemeLock.ENABLED) ThemeLock.THEME_MODE else prefs.getInt("color_mode", 0)
+        get() = if (ThemeLock.ENABLED) ThemeLock.THEME_MODE else normalizeThemeMode(prefs.getInt("color_mode", 0))
         set(value) {
             if (ThemeLock.ENABLED) return
-            prefs.edit { putInt("color_mode", value) }
+            prefs.edit { putInt("color_mode", normalizeThemeMode(value)) }
         }
-
-    override var miuixMonet: Boolean
-        get() = if (ThemeLock.ENABLED) ThemeLock.MIUIX_MONET else prefs.getBoolean("miuix_monet", false)
-        set(value) {
-            if (ThemeLock.ENABLED) return
-            prefs.edit { putBoolean("miuix_monet", value) }
-        }
-
-    override var keyColor: Int
-        get() = prefs.getInt("key_color", 0)
-        set(value) = prefs.edit { putInt("key_color", value) }
-
-    override var colorStyle: String
-        get() = prefs.getString("color_style", PaletteStyle.TonalSpot.name) ?: PaletteStyle.TonalSpot.name
-        set(value) = prefs.edit { putString("color_style", value) }
-
-    override var colorSpec: String
-        get() = prefs.getString("color_spec", ColorSpec.SpecVersion.SPEC_2025.name) ?: ColorSpec.SpecVersion.SPEC_2025.name
-        set(value) = prefs.edit { putString("color_spec", value) }
 
     override var wallpaperPath: String
         get() = prefs.getString("wallpaper_path", "") ?: ""

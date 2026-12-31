@@ -5,7 +5,6 @@ package com.sevenk.core.ui.util
  *
  * 锁定的是「主题设置」页里的这几项(见 ColorPaletteScreenMiuix):
  *   · 主题模式 = 跟随系统
- *   · 启用 Monet color = 关
  *   · 模糊 = 开
  *   · 悬浮底栏 = 开
  *   · 液态玻璃 = 关
@@ -23,11 +22,8 @@ object ThemeLock {
     /** 总开关:用户说“别禁用了” → 关掉,主题设置页恢复成用户可以改 */
     const val ENABLED = false
 
-    /** 主题模式:0 = 跟随系统(浅色 1 / 深色 2 / Monet 3~6) */
+    /** 主题模式:0 = 跟随系统(浅色 1 / 深色 2) */
     const val THEME_MODE = 0
-
-    /** 启用 Monet color */
-    const val MIUIX_MONET = false
 
     /** 模糊(顶栏和底栏的模糊效果) */
     const val ENABLE_BLUR = true

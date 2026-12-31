@@ -41,8 +41,6 @@ class SettingsViewModel(
             val checkUpdate = runCatching { repo.checkUpdate }.getOrDefault(prev.checkUpdate)
             val checkModuleUpdate = runCatching { repo.checkModuleUpdate }.getOrDefault(prev.checkModuleUpdate)
             val themeMode = runCatching { repo.themeMode }.getOrDefault(prev.themeMode)
-            val miuixMonet = runCatching { repo.miuixMonet }.getOrDefault(prev.miuixMonet)
-            val keyColor = runCatching { repo.keyColor }.getOrDefault(prev.keyColor)
             val enablePredictiveBack = runCatching { repo.enablePredictiveBack }.getOrDefault(prev.enablePredictiveBack)
             val enableSwipeDismiss = runCatching { repo.enableSwipeDismiss }.getOrDefault(prev.enableSwipeDismiss)
             val pagerInterceptionMode = runCatching { repo.pagerInterceptionMode }.getOrDefault(prev.pagerInterceptionMode)
@@ -53,8 +51,6 @@ class SettingsViewModel(
             val pageScale = runCatching { repo.pageScale }.getOrDefault(prev.pageScale)
             val moduleDescriptionMaxLines = runCatching { repo.moduleDescriptionMaxLines }.getOrDefault(prev.moduleDescriptionMaxLines)
             val enableWebDebugging = runCatching { repo.enableWebDebugging }.getOrDefault(prev.enableWebDebugging)
-            val colorStyle = runCatching { repo.colorStyle }.getOrDefault(prev.colorStyle)
-            val colorSpec = runCatching { repo.colorSpec }.getOrDefault(prev.colorSpec)
             val isLkmMode = runCatching { repo.isLkmMode() }.getOrDefault(prev.isLkmMode)
 
             // Async loading for natives/features
@@ -109,9 +105,7 @@ class SettingsViewModel(
                     uiMode = uiMode,
                     checkUpdate = checkUpdate,
                     checkModuleUpdate = checkModuleUpdate,
-                    themeMode = themeMode,
-                    miuixMonet = miuixMonet,
-                    keyColor = keyColor,
+                    themeMode = ColorMode.fromValue(themeMode).value,
                     enablePredictiveBack = enablePredictiveBack,
                     enableSwipeDismiss = enableSwipeDismiss,
                     pagerInterceptionMode = pagerInterceptionMode,
@@ -122,8 +116,6 @@ class SettingsViewModel(
                     pageScale = pageScale,
                     moduleDescriptionMaxLines = moduleDescriptionMaxLines,
                     enableWebDebugging = enableWebDebugging,
-                    colorStyle = colorStyle,
-                    colorSpec = colorSpec,
                     suCompatStatus = suCompatStatus,
                     suCompatMode = suCompatMode,
                     isSuEnabled = isSuEnabled,
@@ -153,32 +145,7 @@ class SettingsViewModel(
     }
 
     fun setUiMode(mode: String) {
-        val oldMode = repo.uiMode
-        val currentThemeMode = repo.themeMode
-
-        // 主题锁定:界面风格(miuix/material)可以切,但颜色模式固定不动
-        val newThemeMode = if (ThemeLock.ENABLED) {
-            ThemeLock.THEME_MODE
-        } else when (oldMode) {
-            "material" if mode == "miuix" -> {
-                val colorMode = ColorMode.fromValue(currentThemeMode)
-                val baseMode = if (colorMode == ColorMode.DARK_AMOLED) 2 else currentThemeMode
-                if (repo.miuixMonet && !colorMode.isMonet) {
-                    ColorMode.fromValue(baseMode).toMonetMode()
-                } else if (!repo.miuixMonet && colorMode.isMonet) {
-                    ColorMode.fromValue(baseMode).toNonMonetMode()
-                } else baseMode
-            }
-
-            "miuix" if mode == "material" -> {
-                val colorMode = ColorMode.fromValue(currentThemeMode)
-                if (colorMode.isMonet) {
-                    colorMode.toNonMonetMode()
-                } else currentThemeMode
-            }
-
-            else -> currentThemeMode
-        }
+        val newThemeMode = if (ThemeLock.ENABLED) ThemeLock.THEME_MODE else ColorMode.fromValue(repo.themeMode).value
 
         repo.uiMode = mode
         repo.themeMode = newThemeMode
@@ -193,51 +160,9 @@ class SettingsViewModel(
     fun setThemeMode(mode: Int) {
         // 主题锁定:忽略
         if (ThemeLock.ENABLED) return
-        val currentUiMode = repo.uiMode
-        val effectiveMode = if (currentUiMode == "miuix" && _uiState.value.miuixMonet) {
-            mode + 3
-        } else {
-            mode
-        }
-        repo.themeMode = effectiveMode
-        _uiState.update { it.copy(themeMode = effectiveMode) }
-    }
-
-    fun setColorMode(mode: ColorMode) {
-        // 主题锁定:忽略
-        if (ThemeLock.ENABLED) return
-        repo.themeMode = mode.value
-        _uiState.update { it.copy(themeMode = mode.value) }
-    }
-
-    fun setMiuixMonet(enabled: Boolean) {
-        // 主题锁定:忽略
-        if (ThemeLock.ENABLED) return
-        val currentThemeMode = repo.themeMode
-        val colorMode = ColorMode.fromValue(currentThemeMode)
-        val newThemeMode = if (enabled) {
-            if (!colorMode.isMonet) colorMode.toMonetMode() else currentThemeMode
-        } else {
-            if (colorMode.isMonet) colorMode.toNonMonetMode() else currentThemeMode
-        }
-        repo.miuixMonet = enabled
-        repo.themeMode = newThemeMode
-        _uiState.update { it.copy(miuixMonet = enabled, themeMode = newThemeMode) }
-    }
-
-    fun setKeyColor(color: Int) {
-        repo.keyColor = color
-        _uiState.update { it.copy(keyColor = color) }
-    }
-
-    fun setColorStyle(style: String) {
-        repo.colorStyle = style
-        _uiState.update { it.copy(colorStyle = style) }
-    }
-
-    fun setColorSpec(spec: String) {
-        repo.colorSpec = spec
-        _uiState.update { it.copy(colorSpec = spec) }
+        val normalized = ColorMode.fromValue(mode).value
+        repo.themeMode = normalized
+        _uiState.update { it.copy(themeMode = normalized) }
     }
 
     fun setEnablePredictiveBack(enabled: Boolean) {
